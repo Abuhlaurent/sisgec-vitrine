@@ -18,7 +18,7 @@ import markdown
 RAIZ = Path(__file__).resolve().parents[1]
 MANUAL = RAIZ / "manual"
 SAIDA = RAIZ / "pdf"
-VERSAO = "2.10.1"
+VERSAO = "2.16.0"
 AUTOR = "EZAÚ LAURENTINO PAULINO - 1º Sgt"
 CONTATO = "linkedin.com/in/ezaulaurentino"
 EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
@@ -26,19 +26,21 @@ EDGE = r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe"
 SUBTITULOS = {
     "00": "O que é o SISGEC, como entrar e como a tela se organiza",
     "01": "Contas de acesso, perfis e redefinição de senha",
-    "02": "Cadastro, situação e histórico das viaturas",
+    "02": "Cadastro, situação, documentos e pneus das viaturas",
     "03": "OMs, postos de combustível e órgão controlador",
     "04": "Planejar, aprovar e encerrar missões",
-    "05": "Saída e chegada de viaturas no portão",
-    "06": "Efetivo, situação de cada militar e quem está fora",
+    "05": "Saída e chegada no portão, com a vistoria da viatura",
+    "06": "Efetivo, quem está fora e a validade da CNH dos motoristas",
     "07": "Pedir, autorizar e registrar o combustível de uma viatura",
     "08": "Cotas recebidas, saldo e débitos",
     "09": "Régua diária do tanque e livro de lacres",
     "10": "Escala, folgas e trocas de serviço",
     "11": "Leitura do BI e resultados de TAF e TAT",
     "12": "Notas fiscais de combustível e anexos",
-    "13": "Relatórios e trilha de auditoria",
+    "13": "Relatórios, consumo km/L e trilha de auditoria",
     "14": "Deslocamentos publicados em BI e o QSGR",
+    "15": "Do Fato Observado à nota no BI, conforme o RDE",
+    "16": "Autuações, prazos de indicação e pagamento",
 }
 
 ALERTAS = {"NOTE": "nota", "TIP": "resumo", "WARNING": "atencao", "IMPORTANT": "atencao", "CAUTION": "atencao"}

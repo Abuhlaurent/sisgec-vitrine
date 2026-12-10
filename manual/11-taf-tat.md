@@ -78,6 +78,16 @@ O cartão **Sem registro** lista o efetivo do Mapa da Força sem nada publicado 
 
 Escolha **TAT / ano** no primeiro seletor. Aparece o filtro **Armamento** e a coluna **Conceito** (E, MB, B, R ou I). Quem atirou com mais de uma arma aparece com o último resultado; o filtro de armamento separa os dois.
 
+A coluna **Atira** mostra com que arma cada militar atira:
+
+| Quem | Atira |
+|---|---|
+| Oficiais e Subtenentes | Pistola |
+| Demais praças | Fuzil |
+| Quem tem **"Mot"** na função (motoristas) | Pistola e Fuzil |
+
+Ao filtrar por um armamento, o quadro mostra só quem **atira com ele**, além de quem o BI publicou naquela arma. Assim, o "Sem registro" da pistola não se enche de soldados que nunca atiram de pistola. A função vem do **Mapa da Força**: motorista sem "Mot" na função aparece como fuzil.
+
 ## 6. Relatório
 
 Os botões **XLSX**, **ODS** e **PDF** emitem o quadro **com os mesmos filtros e a mesma ordem da tela**: posto, nome, companhia, situação, chamada, menção ou conceito, índices e o motivo ou BI.

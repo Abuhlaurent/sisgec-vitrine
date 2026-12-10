@@ -8,7 +8,8 @@ O controle do portão: quando cada viatura de missão saiu, quando voltou e quem
 > - de onde vêm as viaturas que aparecem para sair;
 > - registrar a saída e a chegada de uma viatura;
 > - o que acontece quando a viatura volta antes do fim da missão;
-> - consultar o histórico de viagens.
+> - preencher a vistoria de saída e de retorno;
+> - consultar o histórico de viagens e as vistorias.
 
 ## 1. De onde vêm as viaturas
 
@@ -32,7 +33,8 @@ O número ao lado do nome da aba é o total de viaturas no pátio ou na rua.
 
 1. Na linha da viatura **Prevista**, clique em **Saída** (botão vermelho).
 2. Confira missão, viatura e motorista na janela.
-3. Clique em **Confirmar Saída**.
+3. Preencha a **vistoria de saída** (seção 5), se a OM a adotou.
+4. Clique em **Confirmar Saída**.
 
 ![Registrar saída](img/05-movimentacoes/02-registrar-saida.png)
 
@@ -47,7 +49,8 @@ A viatura passa a **Em andamento**, com a data e a hora do clique e o nome de qu
 
 1. Na linha da viatura **Em andamento**, clique em **Chegada**.
 2. Confira os dados, inclusive a hora em que ela saiu.
-3. Clique em **Confirmar Chegada**.
+3. Preencha a **vistoria de retorno** (seção 5).
+4. Clique em **Confirmar Chegada**.
 
 ![Registrar chegada](img/05-movimentacoes/03-registrar-chegada.png)
 
@@ -65,7 +68,33 @@ A viagem passa a **Concluída**. O que acontece em seguida depende da data de fi
 
 O sistema recusa registrar a saída de uma viatura que não está **Prevista**, ou a chegada de uma que não está **Em andamento**. Assim, a mesma viagem não sai duas vezes nem volta duas vezes.
 
-## 5. Histórico de movimentações
+## 5. Vistoria de saída e retorno
+
+A janela de saída e a de chegada trazem o mesmo checklist de treze itens, agrupados em Segurança, Mecânica, Obrigatórios e documentação e Estado geral. Junto vão o **odômetro**, o **combustível no painel** (reserva, 1/4, 1/2, 3/4, cheio) e uma observação.
+
+![Aba Vistorias](img/05-movimentacoes/05-vistorias.png)
+
+- Cada item começa **não verificado** e é marcado um a um: **OK**, **Pendência** ou **—**. Não existe "marcar tudo".
+- Item com pendência abre um campo para dizer o que foi encontrado.
+- Itens marcados **impede a viagem** (freios, pneus, luzes, documentação...) com pendência indicam viatura que não devia rodar. O sistema **não trava** a saída: grava que ela foi liberada assim, no nome de quem confirmou.
+- Na **chegada**, cada item mostra o que foi respondido na saída. Pendência que saiu OK e voltou com problema aparece como **apareceu nesta missão**.
+- O odômetro lido no portão atualiza a quilometragem da viatura, só para a frente.
+
+| Situação da vistoria | Significado |
+|---|---|
+| Impedimento aberto | Pendência em item que impede a viagem |
+| Vistoria incompleta | Algum item ficou sem conferir (pesa mais que pendência registrada) |
+| Pendência registrada | Pendência só em item que não impede |
+| Conforme | Todos os itens OK |
+
+> [!NOTE]
+> **CHECKLIST EM BRANCO**
+>
+> Se nenhum item for marcado, a saída ou a chegada é registrada sem vistoria, como antes.
+
+A aba **Vistorias** lista as vistorias da OM, com busca por viatura, filtro por situação e a contagem de cada situação. Clique na linha para ver os treze itens. O botão **Nova vistoria** registra uma vistoria avulsa (de pátio, ou a que o portão deixou de lançar). Quem só tem **ver** em Movimentações consulta, mas não registra. Toda vistoria registrada entra na **Auditoria**, no módulo Movimentações de Viaturas.
+
+## 6. Histórico de movimentações
 
 ![Histórico](img/05-movimentacoes/04-historico.png)
 
@@ -75,7 +104,7 @@ Mostra as viagens **concluídas**, da mais recente para a mais antiga, com miss�
 - O **filtro de data** mostra as viagens que saíram naquele dia.
 - Os contadores **Total de Saídas** e **Total de Chegadas** contam o histórico inteiro, não só a busca.
 
-## 6. Resumo
+## 7. Resumo
 
 > [!TIP]
 > - A viagem nasce **Prevista** quando a missão é aprovada; ninguém a cria à mão.
@@ -83,3 +112,4 @@ Mostra as viagens **concluídas**, da mais recente para a mais antiga, com miss�
 > - Missão com dias pela frente: a volta **abre a próxima viagem**.
 > - No último dia, a volta da última viatura **encerra a missão**.
 > - O histórico guarda cada viagem com quem registrou a saída e a chegada.
+> - A vistoria vale pela **comparação**: o que saiu OK e voltou com pendência apareceu nesta missão.

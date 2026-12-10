@@ -26,10 +26,10 @@ Cada etapa fica registrada com nome, data e hora. O estoque do posto só baixa n
 
 Cada pessoa só vê as abas do seu perfil.
 
-> [!WARNING]
-> **SEGREGAÇÃO DE FUNÇÕES**
+> [!NOTE]
+> **QUEM FAZ O QUÊ**
 >
-> **Quem pediu não autoriza nem abastece o próprio pedido**, nem mesmo o Administrador do Sistema. Assim uma pessoa sozinha não consegue percorrer o ciclo inteiro.
+> Quem faz cada etapa é definido pelas abas do perfil. Quem tiver as três (como o Administrador do Sistema) pode pedir, autorizar e abastecer o mesmo pedido. Cada passo fica na **Auditoria** com o nome de quem o deu.
 
 ## 2. Solicitar combustível (1º)
 
@@ -100,7 +100,8 @@ Feito por quem opera a bomba: Sargento do Posto ou, fora do expediente, o Oficia
 1. Na aba **Abastecer**, localize o pedido. A coluna **Autorizado** é o teto.
 2. Clique em **Abastecer**.
 3. Informe a **quantidade real** que saiu da bomba. Pode ser menor que a autorizada, porque o tanque da viatura enche antes.
-4. Clique em **Confirmar Abastecimento**.
+4. Informe o **Odômetro (km)** lido no painel da viatura. É opcional, mas sem ele o abastecimento não entra no consumo km/L (Capítulo 13).
+5. Clique em **Confirmar Abastecimento**.
 
 ![Confirmação](img/07-abastecimento/07-abastecer-confirmacao.png)
 
@@ -110,6 +111,8 @@ Na confirmação, o sistema:
 - recusa quantidade acima da autorizada;
 - recusa abastecer se o tanque não tiver saldo, porque o estoque nunca fica negativo;
 - avisa a OM que pediu.
+
+Se o odômetro vier **menor** que a última leitura da viatura, o abastecimento é gravado assim mesmo e a tela mostra um aviso para conferir a ficha. Não bloqueia porque a leitura errada pode ser a anterior. O lançamento por ficha, na aba **Posto (OMT)**, também tem o campo de odômetro. O que vem do **SCA** não tem: o relatório do SCA não traz essa leitura.
 
 ## 5. Auditoria
 
@@ -128,4 +131,5 @@ O vídeo [`abastecimento-solicitacao.webm`](../videos/abastecimento-solicitacao.
 > - **Com cota** basta pedir. **Sem cota**, anexe o DIEx, e o abastecimento vira débito.
 > - O posto pode **autorizar menos**, nunca mais, e justifica sempre.
 > - A bomba registra o **real**, até o autorizado, e só aí o estoque baixa.
+> - Anote o **odômetro** na bomba: é ele que permite medir o consumo km/L da viatura.
 > - **Quem pede não autoriza nem abastece.**

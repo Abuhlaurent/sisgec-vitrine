@@ -54,6 +54,7 @@ O resumo diz o que foi feito em cada módulo. Se algum item **não** foi gravado
 - **Dias:** cada 24 horas completas contam 1 dia; o resto conta mais 1 dia se for de 8 horas ou mais; o mínimo é 1 dia.
 - **Valor:** dias × o valor diário do posto de cada militar, pela tabela de 2% do soldo.
 - **Dados do documento** (sigla, cabeçalho, assinante, função e pré-autorização): vêm do último QSGR da OM e podem ser ajustados na edição. No **primeiro BI** de uma OM ainda não há QSGR de onde copiar o assinante: o QSGR é gravado assim mesmo e fica marcado "sem assinante" até alguém preencher na edição.
+- **Quadro do assinante:** o nome e a função de quem assina saem num **quadro no canto superior direito** da folha, com espaço em branco acima para a assinatura do Cmt. O pé da folha termina nas observações. Os valores saem no padrão brasileiro (R$ 1.079,12).
 
 ## 4. O painel e a lista
 

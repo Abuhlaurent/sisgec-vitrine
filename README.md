@@ -16,28 +16,30 @@
 
 ## O problema
 
-Viaturas, missões, pedidos de combustível, cotas, efetivo pronto, escala de serviço, TAF e deslocamentos costumam viver em planilhas separadas, uma por seção. O mesmo militar aparece "pronto" numa e "de férias" em outra. Pedidos de combustível circulam por papel e o estoque do posto só fecha no fim do mês.
+Viaturas, missões, pedidos de combustível, cotas, efetivo pronto, escala de serviço, TAF, disciplina, multas e deslocamentos costumam viver em planilhas separadas, uma por seção. O mesmo militar aparece "pronto" numa e "de férias" em outra. Pedidos de combustível circulam por papel e o estoque do posto só fecha no fim do mês.
 
 O SISGEC junta tudo numa base única, com cada etapa registrada: quem fez, quando e por quê.
 
-## Os 14 módulos
+## Os 16 módulos
 
 | | Módulo | O que resolve |
 |---|---|---|
 | 01 | **Usuários** | Contas, perfis e redefinição de senha |
-| 02 | **Viaturas** | Cadastro, situação, disponibilidade e histórico |
+| 02 | **Viaturas** | Cadastro, situação e disponibilidade; documentos (CRLV, seguro, inspeção) com alerta de vencimento e controle de pneus |
 | 03 | **Organizações** | OMs, postos de combustível e órgão controlador |
 | 04 | **Missões** | Planejamento e aprovação; motorista e efetivo conferidos contra férias, dispensas e serviço |
-| 05 | **Movimentações** | Saída e chegada de viaturas no portão |
-| 06 | **Mapa da Força** | Efetivo e situação de cada militar, numa regra única de quem está fora |
-| 07 | **Abastecimento** | Pedido → autorização → bomba, com segregação de funções |
+| 05 | **Movimentações** | Saída e chegada no portão, com vistoria de 13 itens que compara a saída com o retorno |
+| 06 | **Mapa da Força** | Efetivo e situação de cada militar, numa regra única de quem está fora; motoristas por validade da CNH |
+| 07 | **Abastecimento** | Pedido → autorização → bomba, com segregação de funções e odômetro na bomba |
 | 08 | **Cotas** | Cotas de combustível, saldo e débitos entre OMs |
 | 09 | **Posto** | Régua diária do tanque e livro de lacres |
 | 10 | **Escala de Serviço** | Quadro de folgas automático (preta e vermelha) e trocas |
 | 11 | **TAF e TAT** | Leitura do Boletim Interno em PDF e lançamento dos resultados |
 | 12 | **Notas Fiscais** | Notas de combustível com anexo e conferência |
-| 13 | **Relatórios** | Relatórios por módulo e trilha de auditoria |
+| 13 | **Relatórios** | Relatórios por módulo, consumo km/L com detecção de desvio e trilha de auditoria |
 | 14 | **QSGR** | Deslocamentos publicados em BI e o quadro de controle |
+| 15 | **Disciplina** | Do Fato Observado à nota no BI, conforme o RDE, por Companhia |
+| 16 | **Multas** | Autuações das viaturas, os dois prazos (indicar o condutor e pagar) e a sugestão de quem dirigia |
 
 ## Manual do usuário
 
@@ -60,6 +62,8 @@ Cada módulo é um capítulo, com passo a passo e telas.
 | 12 | [Notas Fiscais](manual/12-notas-fiscais.md) |
 | 13 | [Relatórios](manual/13-relatorios.md) |
 | 14 | [QSGR](manual/14-qsgr.md) |
+| 15 | [Disciplina](manual/15-disciplina.md) |
+| 16 | [Multas](manual/16-multas.md) |
 
 **PDF:** [`pdf/manual-sisgec.pdf`](pdf/manual-sisgec.pdf), gerado a partir dos capítulos.
 
@@ -78,7 +82,7 @@ Cada módulo é um capítulo, com passo a passo e telas.
 | Banco | PostgreSQL 16, SQLAlchemy, Alembic (migrações versionadas) |
 | Leitura de documentos | PyMuPDF e Tesseract (OCR) para Boletins Internos em PDF, inclusive os digitalizados |
 | Entrega | Docker Compose (banco, API e nginx), numa VM da própria rede, sem exposição à internet |
-| Qualidade | Mais de 450 testes automatizados (pytest), ruff, eslint e `tsc`, em CI no GitHub Actions a cada mudança |
+| Qualidade | Mais de 750 testes automatizados (pytest), ruff, eslint e `tsc`, em CI no GitHub Actions a cada mudança |
 
 ### Segurança, por construção
 
@@ -86,7 +90,7 @@ Cada módulo é um capítulo, com passo a passo e telas.
 - **Segregação de funções:** quem pede combustível não autoriza nem abastece, nem mesmo o administrador.
 - **Trilha de auditoria gravada pelo servidor:** toda alteração vira registro, com autor tirado da sessão e IP da conexão. A tela não consegue forjar nem pular a trilha, e um teste falha se uma rota nova ficar fora dela.
 - **Permissões por perfil** em matriz editável (consultar × alterar), com 16 perfis.
-- **Senhas com bcrypt**, troca obrigatória no primeiro acesso, sessão de 60 minutos e bloqueio após tentativas erradas.
+- **Senhas com bcrypt**, troca obrigatória no primeiro acesso, sessão de 60 minutos e bloqueio após tentativas erradas; **verificação em duas etapas** (aplicativo autenticador) opcional para cada usuário.
 - **Dados pessoais protegidos:** a data de nascimento fica no banco, para a antiguidade da escala, e não sai para as telas.
 
 ### Uma regra só para "quem está fora"

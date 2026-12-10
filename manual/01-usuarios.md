@@ -8,11 +8,14 @@ Aqui se criam as contas de acesso, se escolhe o perfil de cada pessoa e se redef
 > - cadastrar uma conta a partir de um militar do Mapa da Força;
 > - alterar o perfil, inativar e excluir uma conta;
 > - redefinir a senha de quem a esqueceu;
+> - zerar o segundo fator de quem perdeu o celular;
 > - ler e alterar a matriz de permissões (Administrador).
 
 ## 1. A lista de usuários
 
 ![Lista de usuários](img/01-usuarios/01-lista.png)
+
+A coluna **2FA** mostra se a pessoa ativou o segundo fator (**Ativo**) ou entra só com a senha (**Não usa**). O segundo fator é opcional: cada um ativa ou desliga o seu em **Configurações**.
 
 A tela tem três abas: **Usuários**, **Permissões** (só o Administrador vê) e **Auditoria**. A busca procura por nome, posto ou CPF, e o seletor ao lado filtra **ativos** e **inativos**. Cada coluna com setas pode ser ordenada.
 
@@ -21,6 +24,7 @@ A tela tem três abas: **Usuários**, **Permissões** (só o Administrador vê) 
 | Lápis | Editar o cadastro e o perfil |
 | Pessoas | Ativar ou inativar a conta |
 | Chave | Redefinir a senha |
+| Escudo riscado | Zerar o segundo fator (celular perdido) |
 | Lixeira | Excluir a conta |
 
 ## 2. Cadastrar um usuário
@@ -75,7 +79,22 @@ O sistema **recusa excluir** a conta de quem registrou movimentação de viatura
 
 Quem troca a **própria** senha não usa esta tela: vai em **Configurações → Conta**, que pede a senha atual.
 
-## 5. Matriz de permissões (Administrador)
+## 5. Zerar o segundo fator de quem perdeu o celular
+
+Quem perdeu ou trocou de celular entra com um dos **códigos de recuperação**, que desliga o segundo fator, e ativa de novo sozinho em Configurações (capítulo Introdução). Quando os códigos também se perderam:
+
+1. Clique no **escudo riscado** na linha do usuário. Ele só aparece para quem tem o 2FA **Ativo**.
+2. Confirme. A coluna **2FA** passa para **Não usa**.
+3. Avise o dono da conta: ele entra só com a senha e, se quiser, ativa o aplicativo no celular novo em Configurações.
+
+> [!WARNING]
+> **CELULAR NA MÃO DE OUTRA PESSOA**
+>
+> Zerar o segundo fator não muda a senha. Se o celular pode ter ido parar com outra pessoa, **redefina também a senha** (chave): isso derruba as sessões abertas.
+
+Nesta tela ninguém zera o **próprio** segundo fator: para desligar o seu, use **Configurações**, que pede a senha. E quem não é Administrador não zera o de um Administrador.
+
+## 6. Matriz de permissões (Administrador)
 
 ![Matriz de permissões](img/01-usuarios/05-permissoes.png)
 
@@ -86,15 +105,16 @@ Cada **linha** é um módulo e o que se faz nele: "consultar" ou "cadastrar e al
 >
 > Cada clique vale **imediatamente** para todos os usuários daquele perfil. Negar um módulo tira a tela do menu, e o servidor passa a recusar as chamadas dele. Toda alteração fica registrada na auditoria. A coluna do Administrador do Sistema não se altera.
 
-## 6. Auditoria
+## 7. Auditoria
 
 A aba **Auditoria** lista o que foi feito nas contas: cadastro, edição, ativação, inativação e exclusão, com data, hora e autor. Dá para filtrar pelo tipo de ação ou buscar pelo nome.
 
-## 7. Resumo
+## 8. Resumo
 
 > [!TIP]
 > - Usuário nasce de um **militar do Mapa da Força**, pelo CPF.
 > - A senha inicial e a redefinida são **provisórias**: o dono troca no primeiro acesso.
+> - O **segundo fator** (2FA) é opcional: cada um ativa em Configurações. Celular perdido sem códigos de recuperação: **zere o segundo fator**.
 > - Para bloquear alguém, **inative**. Excluir só funciona em conta sem histórico.
 > - Ninguém mexe no **próprio perfil** nem promove alguém a Administrador sem ser um.
 > - A **matriz de permissões** vale na hora para o perfil inteiro.
