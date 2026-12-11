@@ -69,9 +69,17 @@ Cada módulo é um capítulo, com passo a passo e telas.
 
 ## Vídeos
 
-| Vídeo | Duração |
-|---|---|
-| [Abastecimento: fazer uma solicitação](videos/abastecimento-solicitacao.webm) | ~30 s |
+Um vídeo de 30 segundos por módulo, no formato 4:5 (1080×1350). Clique na capa para assistir.
+
+<table>
+<tr><td align="center" width="33%"><a href="videos/00-introducao.mp4"><img src="videos/capas/00-introducao.jpg" width="220" alt="Introdução"></a><br><b>Introdução</b></td><td align="center" width="33%"><a href="videos/01-usuarios.mp4"><img src="videos/capas/01-usuarios.jpg" width="220" alt="Usuários"></a><br><b>Usuários</b></td><td align="center" width="33%"><a href="videos/02-viaturas.mp4"><img src="videos/capas/02-viaturas.jpg" width="220" alt="Viaturas"></a><br><b>Viaturas</b></td></tr>
+<tr><td align="center" width="33%"><a href="videos/03-organizacoes.mp4"><img src="videos/capas/03-organizacoes.jpg" width="220" alt="Organizações"></a><br><b>Organizações</b></td><td align="center" width="33%"><a href="videos/04-missoes.mp4"><img src="videos/capas/04-missoes.jpg" width="220" alt="Missões"></a><br><b>Missões</b></td><td align="center" width="33%"><a href="videos/05-movimentacoes.mp4"><img src="videos/capas/05-movimentacoes.jpg" width="220" alt="Movimentações"></a><br><b>Movimentações</b></td></tr>
+<tr><td align="center" width="33%"><a href="videos/06-mapa-da-forca.mp4"><img src="videos/capas/06-mapa-da-forca.jpg" width="220" alt="Mapa da Força"></a><br><b>Mapa da Força</b></td><td align="center" width="33%"><a href="videos/07-abastecimento.mp4"><img src="videos/capas/07-abastecimento.jpg" width="220" alt="Abastecimento"></a><br><b>Abastecimento</b></td><td align="center" width="33%"><a href="videos/08-cotas.mp4"><img src="videos/capas/08-cotas.jpg" width="220" alt="Cotas"></a><br><b>Cotas</b></td></tr>
+<tr><td align="center" width="33%"><a href="videos/09-posto.mp4"><img src="videos/capas/09-posto.jpg" width="220" alt="Posto"></a><br><b>Posto</b></td><td align="center" width="33%"><a href="videos/10-escala.mp4"><img src="videos/capas/10-escala.jpg" width="220" alt="Escala de Serviço"></a><br><b>Escala de Serviço</b></td><td align="center" width="33%"><a href="videos/11-taf-tat.mp4"><img src="videos/capas/11-taf-tat.jpg" width="220" alt="TAF e TAT"></a><br><b>TAF e TAT</b></td></tr>
+<tr><td align="center" width="33%"><a href="videos/12-notas-fiscais.mp4"><img src="videos/capas/12-notas-fiscais.jpg" width="220" alt="Notas Fiscais"></a><br><b>Notas Fiscais</b></td><td align="center" width="33%"><a href="videos/13-relatorios.mp4"><img src="videos/capas/13-relatorios.jpg" width="220" alt="Relatórios"></a><br><b>Relatórios</b></td><td align="center" width="33%"><a href="videos/14-qsgr.mp4"><img src="videos/capas/14-qsgr.jpg" width="220" alt="QSGR"></a><br><b>QSGR</b></td></tr>
+</table>
+
+Gravados na versão 2.10 da cópia de demonstração, com dados fictícios. Também: [Abastecimento: fazer uma solicitação](videos/abastecimento-solicitacao.webm) (~30 s).
 
 ## Como foi construído
 
@@ -109,6 +117,6 @@ Férias, dispensas e licenças publicadas em BI, deslocamentos do QSGR e serviç
 ```
 manual/      capítulos em Markdown e as telas (img/)
 pdf/         manual em PDF
-videos/      gravações de operação
+videos/      um vídeo por módulo (MP4) e as capas (capas/)
 ferramentas/ gerador do PDF (Markdown -> HTML -> PDF)
 ```
